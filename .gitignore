@@ -1,0 +1,9 @@
+out/
+bin/
+obj/
+target/
+sdks/javascript/LICENSE
+sdks/javascript/README.md
+/.DS_Store
+/AGENTS.md
+/handoffs/

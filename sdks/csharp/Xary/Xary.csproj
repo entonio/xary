@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <PackageId>Xary</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>entonio</Authors>
+    <Description>Path strings for nodes of n-ary trees.</Description>
+    <PackageProjectUrl>https://github.com/entonio/xary</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/entonio/xary</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="../../../README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+</Project>

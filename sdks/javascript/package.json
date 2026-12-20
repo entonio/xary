@@ -1,0 +1,13 @@
+{
+  "name": "xary",
+  "version": "1.0.0",
+  "description": "Path strings for nodes of n-ary trees.",
+  "type": "module",
+  "exports": { ".": { "types": "./index.d.ts", "default": "./index.js" } },
+  "files": ["index.js", "index.d.ts"],
+  "author": "entonio",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/entonio/xary.git" },
+  "bugs": { "url": "https://github.com/entonio/xary/issues" },
+  "scripts": { "test": "node test.js" }
+}

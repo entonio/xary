@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>xary: path strings for n-ary trees</title>
+  <meta name="description" content="Xary is a text format for paths to nodes in ordered trees.">
+  <style>
+  :root{--bg:#fbfaf7;--fg:#1d2321;--mute:#5d6762;--line:#d9d6cd;--acc:#0b6b5c;--box:#eef3f0}
+  @media (prefers-color-scheme:dark){:root{--bg:#15191a;--fg:#e6e9e6;--mute:#9aa5a0;--line:#2e3635;--acc:#5fc4ae;--box:#1e2625}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,sans-serif}
+  main{max-width:42rem;margin:0 auto;padding:3rem 1.25rem 4rem}
+  h1{font-size:3.4rem;line-height:1.1;margin:0;letter-spacing:-.02em}
+  .tag{font-size:1.25rem;color:var(--mute);margin:.3rem 0 1.8rem}
+  h2{font-size:1.3rem;margin:2.8rem 0 .6rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+  code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+  code{background:var(--box);padding:.1em .35em;border-radius:4px}
+  pre{background:var(--box);padding:1rem;border-radius:8px;overflow-x:auto;line-height:1.5}
+  pre b{color:var(--acc)}
+  table{border-collapse:collapse;width:100%;margin:1rem 0}
+  th,td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--mute);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
+  .rail{display:flex;flex-wrap:wrap;gap:1.5rem;margin:1rem 0}
+  figure{margin:0;overflow-x:auto}
+  figcaption{color:var(--mute);font-size:.85rem}
+  svg{max-width:100%;height:auto;color:var(--fg)}
+  svg path{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+  svg .b{fill:var(--box);stroke:currentColor;stroke-width:1.5}
+  svg text{fill:currentColor;font:14px ui-monospace,Menlo,Consolas,monospace;text-anchor:middle;dominant-baseline:central}
+  a{color:var(--acc)}
+  footer{margin-top:3rem;color:var(--mute);font-size:.9rem}
+  </style>
+</head>
+<body>
+  <main>
+    <!-- Mirrors the format overview in README.md; this page adds presentation. -->
+    <h1>xary</h1>
+    <p class="tag">Path strings for nodes of n-ary trees.</p>
+    <p>Xary is a text format that names one node of an ordered tree by the child indices on the way down from the root.
+    It is compact and has no separators.</p>
+    <p>The xary specification only defines the syntax and the mechanics of the string, leaving out the choice of
+    alphabet.</p>
+    <p>The examples in this page use xary20, which is optimised for readability and data exchange, using 20 alphabetic
+    chars for node indices, round brackets, and regular digits for run lengths.</p>
+    <table>
+      <tr>
+        <th>xary20</th>
+        <th>Path</th>
+      </tr>
+      <tr>
+        <td><code>a</code></td>
+        <td>0</td>
+      </tr>
+      <tr>
+        <td><code>a2</code></td>
+        <td>0, 0</td>
+      </tr>
+      <tr>
+        <td><code>a4</code></td>
+        <td>0, 0, 0, 0</td>
+      </tr>
+      <tr>
+        <td><code>hn2ek</code></td>
+        <td>7, 10, 10, 4, 9</td>
+      </tr>
+      <tr>
+        <td><code>sky(dh)</code></td>
+        <td>14, 9, 19, 67</td>
+      </tr>
+      <tr>
+        <td><code>ta3</code></td>
+        <td>15, 0, 0, 0</td>
+      </tr>
+      <tr>
+        <td><code>(ur)3</code></td>
+        <td>333, 333, 333</td>
+      </tr>
+    </table>
+    <p>The sections below explain the mechanics of xary, then the formal specification of xary20. Other xary variants
+    can be specified by describing different choices.</p>
+    <h2>Mechanics</h2>
+    <p>An xary path is a finite sequence of non-negative child indices. A variant supplies the symbols used to write
+    those indices:</p>
+    <table>
+      <tr>
+        <th>Format mechanics</th>
+        <th>Variant choices</th>
+      </tr>
+      <tr>
+        <td>One token represents one child index.</td>
+        <td>The ordered digit alphabet: at least two distinct characters, with each character's position as its value
+        starting from zero; the alphabet's size is the base.</td>
+      </tr>
+      <tr>
+        <td>Larger indices are written as base-number groups.</td>
+        <td>A pair of different brackets, neither character in either alphabet.</td>
+      </tr>
+      <tr>
+        <td>An optional count after a token repeats that index.</td>
+        <td>An optional run alphabet of at least two distinct characters, disjoint from the digit alphabet, used to
+        write counts.</td>
+      </tr>
+    </table>
+    <p>Each token has an index and may have a count:</p>
+    <ul>
+      <li><b>Index.</b> One digit character when its value is below the alphabet's base; otherwise, a base-number
+      written with that alphabet inside the variant's brackets.</li>
+      <li><b>Count.</b> One or more characters from the run alphabet immediately after the index, interpreted as a
+      positional number in that alphabet. It must be positive and repeats the index that many times. Without a run
+      alphabet, repeated indices are written as separate tokens.</li>
+    </ul>
+    <h2>Token syntax</h2>
+    <div class="rail">
+      <figure>
+        <svg viewBox="0 0 330 100" width="330" role="img" aria-label=
+        "token: a digit or a group, followed by an optional count">
+        <path d="M10 30H60M40 30V75H60M130 30H200M130 75H150V30M270 30H320M170 30V75H290V30"></path>
+        <rect class="b" x="60" y="16" width="70" height="28" rx="14"></rect>
+        <text x="95" y="30">
+          digit
+        </text>
+        <rect class="b" x="60" y="61" width="70" height="28" rx="14"></rect>
+        <text x="95" y="75">
+          group
+        </text>
+        <rect class="b" x="200" y="16" width="70" height="28" rx="14"></rect>
+        <text x="235" y="30">
+          count
+        </text></svg>
+        <figcaption>
+          token
+        </figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 290 100" width="290" role="img" aria-label=
+        "group: the variant opening bracket, one or more digits, the variant closing bracket">
+        <path d="M10 30H25M85 30H110M180 30H195M255 30H280M190 30V70H100V30"></path>
+        <rect class="b" x="25" y="16" width="60" height="28" rx="14"></rect>
+        <text x="55" y="30">
+          open
+        </text>
+        <rect class="b" x="110" y="16" width="70" height="28" rx="14"></rect>
+        <text x="145" y="30">
+          digit
+        </text>
+        <rect class="b" x="195" y="16" width="60" height="28" rx="14"></rect>
+        <text x="225" y="30">
+          close
+        </text>
+        <text x="145" y="86" style="opacity:.6">
+          1 or more
+        </text></svg>
+        <figcaption>
+          group
+        </figcaption>
+      </figure>
+    </div>
+    <p>A string is any number of tokens.</p>
+    <ul>
+      <li><b>Digit.</b> One character of the digit alphabet; its position gives the value.</li>
+      <li><b>Group.</b> The variant's opening bracket, one or more digit characters, then its closing bracket.
+      Canonically used for indices at least as large as the base.</li>
+      <li><b>Count.</b> One or more characters from the run alphabet, immediately after a token. Interpreted as a
+      positional number in that alphabet, it must be positive; canonical counts start at 2.</li>
+      <li><b>No delimiter.</b> Outside a group, the first character that belongs to neither alphabet and is not a
+      bracket ends the string, so <code>/</code> can separate strings in a URL.</li>
+    </ul>
+    <p>The variant must be known from context; a string does not identify which variant to use.</p>
+    <p>Canonical strings use one digit for indices below the base and a bracketed number without leading zeroes for
+    larger indices. If a run alphabet exists, adjacent repetitions are written as one token with a count only for runs
+    of two or more, and counts have no leading zeroes. Without a run alphabet, repetitions are written out. Readers
+    accept leading zeroes in groups and counts, but canonical strings omit them. A count of one is valid but omitted
+    when canonicalised. Every path has exactly one canonical string per variant.</p>
+    <p>See the <a data-repo="/blob/main/doc/xary-format.md" href="https://github.com">format specification</a> for
+    the complete rules and the <a data-repo="/blob/main/conformance/test-vectors.tsv" href="https://github.com">shared test
+    vectors</a> for examples.</p>
+    <h2>Letter case</h2>
+    <p>Each digit or run alphabet determines case handling independently. If an alphabet contains both uppercase
+    and lowercase letters, readers accept only the listed characters. Otherwise, readers also accept the
+    single-code-point uppercase and lowercase forms of its cased characters. Writers emit exactly the characters
+    listed.</p>
+    <h2>xary20</h2>
+    <p>xary20 fills in the variant choices as follows:</p>
+    <table>
+      <tr>
+        <th>Child-index alphabet</th>
+        <td><code>abcdefghjknpqrstuwxy</code>, values 0 to 19</td>
+      </tr>
+      <tr>
+        <th>Count alphabet</th>
+        <td><code>0123456789</code></td>
+      </tr>
+      <tr>
+        <th>Brackets for larger indices</th>
+        <td><code>(</code> and <code>)</code></td>
+      </tr>
+      <tr>
+        <th>Letter case</th>
+        <td>lowercase output; uppercase input is accepted</td>
+      </tr>
+    </table>
+    <p>The alphabet leaves out <code>i</code>, <code>l</code>, and <code>o</code>, which can look like <code>1</code>
+    or <code>0</code>; <code>z</code>, which can look like <code>2</code>; and <code>m</code> and <code>v</code>, which
+    are easy to misread.</p>
+    <h2>Libraries</h2>
+    <p>The .NET, Java, and JavaScript libraries implement xary20 and support custom variants. Each can encode and
+    decode paths, read a string from surrounding text, canonicalise, inspect depth, navigate parent and child nodes,
+    test ancestry, find common ancestors, and compare paths in tree order. They are tested against the same
+    <a data-repo="/blob/main/conformance/test-vectors.tsv" href="https://github.com">shared vectors</a>.</p>
+    <pre>import { Xary, AlphaNumber } from 'xary';
+
+const binary = new Xary(new AlphaNumber('01'));
+binary.encode([5, 1, 3]);         // "(101)1(11)"</pre>
+    <footer>
+      MIT licence · <a href="https://github.com/entonio/xary">View the source repository on GitHub</a>.
+    </footer>
+  </main>
+  <script>
+  (()=>{const h=location.hostname,p=location.pathname.split('/')[1];
+  if(h.endsWith('.github.io')&&p){const r='https://github.com/'+h.split('.')[0]+'/'+p;
+  document.querySelectorAll('a[data-repo]').forEach(a=>{a.href=r+a.dataset.repo;});}})();
+  </script>
+</body>
+</html>

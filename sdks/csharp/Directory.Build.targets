@@ -1,0 +1,5 @@
+<Project>
+  <PropertyGroup Condition="'$(CodeAnalysisRuleSet)' != '' and Exists('$(MSBuildThisFileDirectory)../../../.stylecop.ruleset')">
+    <CodeAnalysisRuleSet>$(MSBuildThisFileDirectory)../../../.stylecop.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+</Project>

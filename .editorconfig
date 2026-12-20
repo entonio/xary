@@ -1,0 +1,155 @@
+; common settings for all files
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+indent_size = 2
+indent_style = space
+trim_trailing_whitespace = true
+
+[*.go]
+indent_style = tab
+indent_size = tab
+tab_width = 4
+
+[*.cs]
+indent_size = 4
+
+;; Local
+dotnet_diagnostic.SA1000.severity = error
+dotnet_diagnostic.SA1122.severity = none
+dotnet_diagnostic.SA1600.severity = none
+dotnet_diagnostic.SA1633.severity = none
+dotnet_diagnostic.CA1416.severity = none
+
+;; Conventions to promote consistency
+
+; format for private fields
+dotnet_naming_symbols.private_fields.applicable_accessibilities = private
+dotnet_naming_symbols.private_fields.applicable_kinds = field
+dotnet_naming_style.camel_case.capitalization = camel_case
+dotnet_naming_rule.private_fields_camel_case.symbols = private_fields
+dotnet_naming_rule.private_fields_camel_case.style = camel_case
+dotnet_naming_rule.private_fields_camel_case.severity = error
+dotnet_diagnostic.SA1309.severity = error
+dotnet_diagnostic.SA1310.severity = error
+
+; format for protected fields
+dotnet_naming_symbols.protected_fields.applicable_accessibilities = protected
+dotnet_naming_symbols.protected_fields.applicable_kinds = field
+dotnet_naming_rule.protected_fields_camel_case.symbols = protected_fields
+dotnet_naming_rule.protected_fields_camel_case.style = camel_case
+dotnet_naming_rule.protected_fields_camel_case.severity = suggestion
+
+; format for public types and fields
+dotnet_naming_symbols.public_types_and_fields.applicable_accessibilities = public
+dotnet_naming_symbols.public_types_and_fields.applicable_kinds = namespace,class,struct,interface,enum,property,method,field
+dotnet_naming_style.pascal_case.capitalization = pascal_case
+dotnet_naming_rule.public_types_and_fields_pascal_case.symbols = public_types_and_fields
+dotnet_naming_rule.public_types_and_fields_pascal_case.style = pascal_case
+dotnet_naming_rule.public_types_and_fields_pascal_case.severity = suggestion
+
+; format for interfaces
+dotnet_naming_symbols.interfaces.applicable_accessibilities = public
+dotnet_naming_symbols.interfaces.applicable_kinds = interface
+dotnet_naming_style.i_and_pascal_case.required_prefix = I
+dotnet_naming_style.i_and_pascal_case.capitalization = pascal_case
+dotnet_naming_rule.interfaces_i_and_pascal_case.symbols = interfaces
+dotnet_naming_rule.interfaces_i_and_pascal_case.style = i_and_pascal_case
+dotnet_naming_rule.interfaces_i_and_pascal_case.severity = warning
+
+; `using` directives
+; Does not work in Rider
+dotnet_diagnostic.SA1210.severity = error
+resharper_redundant_using_directive_global_highlighting = error
+resharper_redundant_using_directive_highlighting = error
+
+; other
+dotnet_diagnostic.SA1010.severity = none
+dotnet_diagnostic.SA1101.severity = none
+dotnet_diagnostic.SA1201.severity = none
+dotnet_diagnostic.SA1202.severity = none
+dotnet_diagnostic.SA1203.severity = none
+dotnet_diagnostic.SA1204.severity = none
+dotnet_diagnostic.SA1401.severity = none
+dotnet_diagnostic.SA1402.severity = error
+dotnet_diagnostic.SA1512.severity = none
+dotnet_diagnostic.SA1515.severity = none
+dotnet_diagnostic.SA1601.severity = suggestion
+dotnet_diagnostic.SA1602.severity = suggestion
+dotnet_diagnostic.SA1623.severity = none
+dotnet_diagnostic.SA1634.severity = error
+dotnet_style_qualification_for_field = false
+dotnet_style_qualification_for_property = false
+dotnet_style_qualification_for_method = false
+dotnet_style_qualification_for_event = false
+dotnet_diagnostic.IDE0003.severity = error
+resharper_arrange_namespace_body_highlighting = error
+resharper_arrange_this_qualifier_highlighting = error
+resharper_redundant_name_qualifier_highlighting = hint
+
+; require collection expressions
+dotnet_diagnostic.IDE0300.severity = error
+dotnet_diagnostic.IDE0301.severity = error
+dotnet_diagnostic.IDE0302.severity = error
+dotnet_diagnostic.IDE0303.severity = error
+dotnet_diagnostic.IDE0304.severity = error
+dotnet_diagnostic.IDE0305.severity = error
+resharper_use_collection_expression_highlighting = error
+
+; use var
+resharper_suggest_var_or_type_built_in_types_highlighting = error
+resharper_suggest_var_or_type_elsewhere_highlighting = error
+resharper_suggest_var_or_type_simple_types_highlighting = error
+
+;; Conventions to promote code correctness
+
+; toolchain issues
+; https://github.com/DotNetAnalyzers/StyleCopAnalyzers/issues/3527
+dotnet_diagnostic.SA1206.severity = none
+
+; project issues (solve when possible)
+dotnet_diagnostic.SA0001.severity = none
+
+; async / await
+dotnet_diagnostic.CS4014.severity = error
+resharper_async_void_lambda_highlighting = error
+
+; nullability
+dotnet_diagnostic.CS8602.severity = error
+dotnet_diagnostic.CS8604.severity = error
+dotnet_diagnostic.CS8633.severity = error
+dotnet_diagnostic.CS8634.severity = error
+dotnet_diagnostic.CS8767.severity = error
+resharper_conditional_access_qualifier_is_non_nullable_according_to_api_contract_highlighting = error
+resharper_constant_conditional_access_qualifier_highlighting = error
+resharper_constant_null_coalescing_condition_highlighting = error
+resharper_null_coalescing_condition_is_always_not_null_according_to_api_contract_highlighting = error
+resharper_redundant_nullable_directive_highlighting = error
+resharper_redundant_suppress_nullable_warning_expression_highlighting = error
+
+; interaction with pre-nullability libraries
+resharper_assign_null_to_not_null_attribute_highlighting = error
+resharper_possible_null_reference_exception_highlighting = error
+
+; potentially destructive operations
+resharper_possible_multiple_enumeration_highlighting = error
+
+; variable hiding
+resharper_parameter_hides_primary_constructor_parameter_highlighting = error
+
+; other
+resharper_all_underscore_local_parameter_name_highlighting = error
+resharper_class_never_instantiated_global_highlighting = hint
+resharper_field_can_be_made_read_only_global_highlighting = error
+resharper_field_can_be_made_read_only_local_highlighting = error
+resharper_partial_type_with_single_part_highlighting = warning
+resharper_property_can_be_made_init_only_global_highlighting = error
+resharper_redundant_assignment_highlighting = error
+resharper_redundant_type_arguments_of_method_highlighting = error
+resharper_too_wide_local_variable_scope_highlighting = error
+resharper_unused_parameter_local_highlighting = warning
+resharper_unused_variable_highlighting = error
+resharper_with_expression_modifies_all_members_highlighting = hint

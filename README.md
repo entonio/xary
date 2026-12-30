@@ -41,7 +41,7 @@ Strings are sequences of tokens with no required separator. Outside a group, the
 
 Writers should use canonical strings: a single digit for indices below the base, and a bracketed number without leading zeroes for larger indices. If a run alphabet exists, adjacent repetitions are written as one token with a count only for runs of two or more; counts have no leading zeroes. Without a run alphabet, repetitions are written out. Readers accept leading zeroes in groups and counts, but canonical strings omit them. A count of one is also valid, but canonical writing omits it. Every path has exactly one canonical string per variant.
 
-See the [format specification](https://github.com/entonio/xary/blob/main/doc/xary-format.md) for the complete rules and the [shared test vectors](https://github.com/entonio/xary/blob/main/conformance/test-vectors.tsv) for examples.
+See the [format specification](https://github.com/entonio/xary/blob/main/spec/xary-format.md) for the complete rules and the [shared test vectors](https://github.com/entonio/xary/blob/main/conformance/test-vectors.tsv) for examples.
 
 ## Letter case
 
@@ -79,16 +79,14 @@ const binary = new Xary(new AlphaNumber('01'));
 binary.encode([5, 1, 3]);        // "(101)1(11)"
 ```
 
-## Development and publishing
+## Development and testing
 
 Run tests from each SDK folder:
 
-| Folder | Test command | Publish command |
-| --- | --- | --- |
-| `sdks/csharp/` | `./test.sh` | `./publish.sh` (NuGet) |
-| `sdks/java/` | `./test.sh` | `./publish.sh` (Maven Central) |
-| `sdks/javascript/` | `npm test` | `./publish.sh` (npm) |
+| Folder | Test command |
+| --- | --- |
+| `sdks/csharp/` | `./test.sh` |
+| `sdks/java/` | `./test.sh` |
+| `sdks/javascript/` | `npm test` |
 
-Publishing requires the relevant account and credentials. In particular, NuGet publishing uses `NUGET_API_KEY`; Maven Central needs a verified namespace, a GPG key, a Portal token configured as `central` in `~/.m2/settings.xml`, and the author name and email in `pom.xml`; npm requires an account with two-factor authentication enabled. The version is maintained in `sdks/csharp/Xary/Xary.csproj`, `sdks/java/pom.xml`, and `sdks/javascript/package.json`.
-
-The [visual companion](https://github.com/entonio/xary/blob/main/docs/index.html) presents this overview with styling and a syntax diagram. Keep their format descriptions aligned when updating either. To publish the page with GitHub Pages, configure Pages to deploy from branch `main` and folder `/docs`.
+The [visual companion](https://github.com/entonio/xary/blob/main/docs/index.html) presents this overview with styling and a syntax diagram. Keep their format descriptions aligned when updating either.

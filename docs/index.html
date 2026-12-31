@@ -208,7 +208,7 @@
     decode paths, read a string from surrounding text, canonicalise, inspect depth, navigate parent and child nodes,
     test ancestry, find common ancestors, and compare paths in tree order. They are tested against the same
     <a data-repo="/blob/main/conformance/test-vectors.tsv" href="https://github.com">shared vectors</a>.</p>
-    <pre>import { Xary, AlphaNumber } from 'xary';
+    <pre>import { Xary, AlphaNumber } from '@entonio/xary';
 
 const binary = new Xary(new AlphaNumber('01'));
 binary.encode([5, 1, 3]);         // "(101)1(11)"</pre>

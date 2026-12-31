@@ -14,7 +14,7 @@ This guide covers maintainer release steps for NuGet, Maven Central, and npm. Ne
 | --- | --- | --- |
 | C# | NuGet (`Xary`) | GitHub Actions workflow; local fallback: `cd sdks/csharp && ./publish.sh` |
 | Java | Maven Central | `cd sdks/java && ./publish.sh` |
-| JavaScript | npm (`xary`) | `cd sdks/javascript && ./publish.sh` |
+| JavaScript | npm (`@entonio/xary`) | `cd sdks/javascript && ./publish.sh` |
 
 ## NuGet
 
@@ -33,7 +33,9 @@ Maven Central published `io.github.entonio:xary:1.0.0`. For later releases, use 
 
 ## npm
 
-For a later release, use `cd sdks/javascript && ./publish.sh` after updating the package version and checking registry availability. The npm account requires two-factor authentication.
+Before publishing, sign in with `npm login --auth-type=web --registry=https://registry.npmjs.org` and confirm `npm whoami` reports the expected account. Verify the email address and enable two-factor authentication; npm accepts either account 2FA or a granular access token with 2FA bypass.
+
+For Xary, the public package ID is `@entonio/xary`; consumers install it with `npm install @entonio/xary` and use that scoped specifier in imports. Then run `cd sdks/javascript && ./publish.sh` after updating the package version and checking registry availability. The script runs tests, stages the root README and `LICENSE`, and publishes publicly; it expects an existing npm CLI login and does not start another login. If 2FA protects package writes, complete the prompt in the visible terminal.
 
 ## GitHub Pages
 

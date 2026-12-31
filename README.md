@@ -73,7 +73,7 @@ Each library implements xary20 and lets you define custom variants. They all sup
 For example, the JavaScript library can define a binary variant:
 
 ```js
-import { Xary, AlphaNumber } from 'xary';
+import { Xary, AlphaNumber } from '@entonio/xary';
 
 const binary = new Xary(new AlphaNumber('01'));
 binary.encode([5, 1, 3]);        // "(101)1(11)"

@@ -1,5 +1,5 @@
 {
-  "name": "xary",
+  "name": "@entonio/xary",
   "version": "1.0.0",
   "description": "Path strings for nodes of n-ary trees.",
   "type": "module",

@@ -4,6 +4,13 @@ obj/
 target/
 sdks/javascript/LICENSE
 sdks/javascript/README.md
-/.DS_Store
+.DS_Store
+Thumbs.db
+~$*
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
 /AGENTS.md
 /handoffs/
